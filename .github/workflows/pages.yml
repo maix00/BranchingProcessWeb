@@ -1,0 +1,16 @@
+name: Web checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/docs/math-renderer
+      - run: node scripts/build-pages-site.mjs
+      - run: node --test scripts/docs/site-components.test.mjs scripts/docs/annotations/render.test.mjs
+# Publication to the existing canonical site is intentionally not switched yet.

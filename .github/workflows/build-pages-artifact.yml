@@ -1,0 +1,32 @@
+name: Build pinned Web artifact for the canonical Pages publisher
+on:
+  workflow_call:
+    inputs:
+      source_revision:
+        description: Full immutable BranchingProcessWeb commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require an immutable source revision
+        env:
+          WEB_REVISION: ${{ inputs.source_revision }}
+        run: '[[ "$WEB_REVISION" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          repository: maix00/BranchingProcessWeb
+          ref: ${{ inputs.source_revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/docs/math-renderer
+      - run: node scripts/build-pages-site.mjs
+      - run: node --test scripts/docs/site-components.test.mjs scripts/docs/annotations/render.test.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/visualizer
