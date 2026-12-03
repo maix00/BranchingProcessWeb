@@ -69,7 +69,7 @@
     "leanVersion": "0.1.0"
   },
   "leanSource": {
-    "commit": "a0182c7c46fa32930ce221b019e88eea05035d72",
-    "note": "BranchProc module migration snapshot; simulation and readable proof pins are independent."
+    "commit": "09b23de2ad762d7a64806e0fe94f339a6e5e114e",
+    "note": "Public split Core integration snapshot; simulation wheel and readable-proof source pins remain independent."
   }
 }
