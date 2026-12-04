@@ -69,7 +69,7 @@
     "leanVersion": "0.1.0"
   },
   "leanSource": {
-    "commit": "09b23de2ad762d7a64806e0fe94f339a6e5e114e",
-    "note": "Public split Core integration snapshot; simulation wheel and readable-proof source pins remain independent."
+    "commit": "8bbf3a5aaa62a9d88980f76cbef9a643413fc08e",
+    "note": "Public Core Mallein integration snapshot; simulation wheel and readable-proof source pins remain independent."
   }
 }
