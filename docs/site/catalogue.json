@@ -69,7 +69,7 @@
     "leanVersion": "0.1.0"
   },
   "leanSource": {
-    "commit": "8bbf3a5aaa62a9d88980f76cbef9a643413fc08e",
+    "commit": "6323d8115e452424d9f164d5f2e4bab7edbdc5ae",
     "note": "Public Core Mallein integration snapshot; simulation wheel and readable-proof source pins remain independent."
   }
 }
