@@ -40,6 +40,8 @@ for(const route of routes){
 for(const route of ['lab','simulation'])if(fs.existsSync(path.join(site,route,'index.html')))throw Error(`Retired standalone page was regenerated: ${route}`);
 const home=fs.readFileSync(path.join(site,'index.html'),'utf8');
 if(!home.includes('Lean 4 + Mathlib') || !home.includes('Browse topics'))throw Error('Homepage lacks library/catalogue entry points');
+const primaryLinks=[...home.matchAll(/<a class="button button-primary" href="([^"]+)">/g)];
+if(primaryLinks.length!==1 || primaryLinks[0][1]!==R)throw Error('Homepage primary action must link directly to the main Core repository');
 const structured=JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] || 'null');
 if(structured?.['@type']!=='SoftwareSourceCode' || structured.codeRepository!==R)throw Error('Homepage lacks source software metadata');
 console.log(`Built and checked ${routes.length} static routes; retired simulation pages absent.`);
